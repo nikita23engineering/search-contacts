@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Contacts</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        input { padding: 8px; width: 250px; margin-right: 10px; }
+        button { padding: 8px 12px; }
+        ul { margin-top: 20px; }
+        li { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Search Contacts by Name</h1>
+
+    <input type="text" id="searchName" placeholder="Enter name">
+    <button onclick="searchContacts()">Search</button>
+
+    <ul id="results"></ul>
+
+    <script>
+        async function searchContacts() {
+            const name = document.getElementById("searchName").value;
+            const res = await fetch(`http://localhost:5000/api/contacts/search?name=${name}`);
+            const data = await res.json();
+
+            const resultsList = document.getElementById("results");
+            resultsList.innerHTML = "";
+
+            if(data.length === 0){
+                resultsList.innerHTML = "<li>No contacts found</li>";
+            } else {
+                data.forEach(contact => {
+                    const li = document.createElement("li");
+                    li.textContent = `${contact.name} - ${contact.phone} - ${contact.email}`;
+                    resultsList.appendChild(li);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
